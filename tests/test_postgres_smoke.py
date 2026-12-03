@@ -18,8 +18,12 @@ def test_postgres_import_and_consultation():
         pytest.skip("requires the isolated CI PostgreSQL service")
     engine = create_engine(url)
     try:
-        knowledge = load_snapshot(engine, "l04-2026-11-08-v1")
-        assert (len(knowledge.pests), len(knowledge.symptoms), len(knowledge.rules)) == (5, 10, 11)
+        v1 = load_snapshot(engine, "l04-2026-11-08-v1")
+        assert (len(v1.pests), len(v1.symptoms), len(v1.rules)) == (5, 10, 11)
+        assert v1.domain == "tomato_pests"
+        knowledge = load_snapshot(engine, "l04-2026-12-03-v2")
+        assert (len(knowledge.pests), len(knowledge.symptoms), len(knowledge.rules)) == (10, 24, 27)
+        assert knowledge.domain == "tomato_pests_and_diseases"
         app = create_app(
             AppConfig(
                 mode="verified",

@@ -82,6 +82,9 @@ export async function renderResult(result) {
     card.append(header);
     try {
       const details = await getPest(candidate.pest_id);
+      if (details.pest.category) {
+        title.append(element("span", details.pest.category === "penyakit" ? "Penyakit pembanding" : "Hama", "category"));
+      }
       card.append(element("p", details.pest.description));
       if (details.pest.handling) card.append(element("p", `Penanganan: ${details.pest.handling}`));
       addSources(card, details.pest.sources, result.mode);

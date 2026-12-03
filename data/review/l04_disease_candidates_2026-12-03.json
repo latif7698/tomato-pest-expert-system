@@ -1,0 +1,191 @@
+{
+  "_meta": {
+    "status": "DRAF_DIPAKAI_UNTUK_SNAPSHOT_v2_2026-12-03_SETELAH_PERSETUJUAN_PENGGUNA",
+    "not_verified": false,
+    "not_for_application_use": true,
+    "applied_decisions": "D-25 sampai D-28 pada docs/decisions/DECISION_LOG.md. Berkas ini adalah jejak draf awal; deskripsi akhir, nama P8, label G3, dan catatan batas ada pada data/verified/knowledge_verified.json.",
+    "drafted": "2026-12-03",
+    "drafted_by": "asisten AI (bukan pemeriksa; D-18). Semua sumber di bawah berstatus belum_ditinjau sampai pemeriksa manusia memeriksanya (D-21).",
+    "language": "deskripsi adalah parafrasa/terjemahan ringkas dari halaman sumber yang dibuka pada 2026-12-03, bukan kutipan",
+    "proposed_knowledge_version": "l04-2026-12-03-v2",
+    "proposed_decision": "D-25 (belum dicatat di DECISION_LOG)",
+    "scope": "Lima penyakit pembanding P1, P2, P4, P6, P8 dari L04. Tidak memuat P3, P5, P7 (tidak dipilih pengguna; hanya P3 yang punya relasi negatif, G6; relasi P5 dan P7 semuanya positif), P11 (ditahan, D-19), relasi negatif (D-11), maupun penanganan.",
+    "handling": "null untuk kelima penyakit. L04 Tabel V hanya memuat solusi P1 (merek fungisida dan kadar); belum dimasukkan menunggu keputusan pengguna.",
+    "table_sources": "jurnal_l04.md Tabel I, II, IV. Teks Tabel IV pada jurnal_l04.md adalah hasil konversi PDF; pemeriksa perlu mencocokkan angka MB/MD dengan PDF resmi seperti pada audit 2026-11-08.",
+    "page_locator_note": "Halaman cetak untuk P1-P8 pada Tabel IV dan G1-G22 pada Tabel II diduga 454 dari urutan halaman pada konversi; belum dikonfirmasi pada PDF.",
+    "limits": [
+      "Sumber deskripsi umum tidak mengonfirmasi hubungan gejala-penyakit atau bobot L04.",
+      "Aturan AND L04 (R1, R2, R4, R6, R8) diuraikan per gejala menurut D-12; hasil bukan replikasi L04.",
+      "CF bukan akurasi atau probabilitas (D-06). Belum ada kasus berlabel pakar (B-12)."
+    ]
+  },
+  "sources": [
+    {
+      "id": "SRC-08",
+      "title": "Late Blight (tomatoes), Cornell Vegetables, Cornell University",
+      "authors": "Martha Sudermann; kontak Chris Smart (menurut halaman)",
+      "publisher": "Cornell University, Cornell Vegetable Program",
+      "url": "https://www.vegetables.cornell.edu/crops/tomatoes/late-blight/",
+      "version_note": "halaman tidak mencantumkan tanggal revisi",
+      "accessed": "2026-12-03",
+      "access_status": "belum_ditinjau",
+      "used_for": "P1",
+      "locator_to_review": "Introduction, Causal Agent, Symptoms, How the pathogen spreads"
+    },
+    {
+      "id": "SRC-09",
+      "title": "Early Blight of Tomato, NC State Extension Vegetable Pathology Factsheets",
+      "authors": "Inga Meadows, Ella Hinchliffe, Sara Villani",
+      "publisher": "NC State Extension",
+      "url": "https://content.ces.ncsu.edu/early-blight-of-tomato",
+      "version_note": "terbit 2015-12-11, direvisi 2025-04-24 menurut halaman",
+      "accessed": "2026-12-03",
+      "access_status": "belum_ditinjau",
+      "used_for": "P2",
+      "locator_to_review": "Pathogen, Host Parts Affected, Identification, Favorable Environmental Conditions"
+    },
+    {
+      "id": "SRC-10",
+      "title": "Bacterial Wilt of Tomato, NC State Extension Vegetable Pathology Factsheets",
+      "authors": "Inga Meadows, Michelle Henson, Ella Hinchliffe, Sara Villani",
+      "publisher": "NC State Extension",
+      "url": "https://content.ces.ncsu.edu/bacterial-wilt-of-tomatoes",
+      "version_note": "terbit 2017-12-12, direvisi 2025-04-24 menurut halaman",
+      "accessed": "2026-12-03",
+      "access_status": "belum_ditinjau",
+      "used_for": "P4",
+      "locator_to_review": "Pathogen, Distribution and Host Range, Symptoms"
+    },
+    {
+      "id": "SRC-11",
+      "title": "Tomato, Leaf Mold, UMass Extension Vegetable Program",
+      "authors": "UMass Extension Vegetable Program (penulis individu tidak tercantum)",
+      "publisher": "University of Massachusetts Amherst, CAFE",
+      "url": "https://www.umass.edu/agriculture-food-environment/vegetable/fact-sheets/tomato-leaf-mold",
+      "version_note": "terakhir diperbarui 2013-01-14 menurut halaman",
+      "accessed": "2026-12-03",
+      "access_status": "belum_ditinjau",
+      "used_for": "P6",
+      "locator_to_review": "pendahuluan (Passalora fulva), Identification, Life Cycle"
+    },
+    {
+      "id": "SRC-12",
+      "title": "Tobamoviruses that affect tomato (TMV, ToMV, ToBRFV), NC State Extension Vegetable Pathology Factsheets",
+      "authors": "Lucy White, Andy Cooper, Inga Meadows, Ella Hinchliffe, Sara Villani",
+      "publisher": "NC State Extension",
+      "url": "https://content.ces.ncsu.edu/tobamoviruses-that-affect-tomato-tmv-tomv-tobrfv",
+      "version_note": "terbit 2024-01-10 menurut halaman",
+      "accessed": "2026-12-03",
+      "access_status": "belum_ditinjau",
+      "used_for": "P8",
+      "locator_to_review": "General Information, Pathogen, Host Plants, Symptoms and Signs, Disease Cycle and Epidemiology"
+    }
+  ],
+  "diseases": [
+    {
+      "id": "P1",
+      "proposed_name": "Busuk",
+      "name_in_L04": "Busuk (Phytophtora infestans de Barry)",
+      "category": "penyakit",
+      "description": "Penyakit busuk (late blight) pada tomat disebabkan oleh jamur air (water mold) Phytophthora infestans, yang juga menyerang kentang. Penyakit ini menimbulkan busuk buah dan kematian tanaman. Pada daun dan/atau batang muncul lesi gelap; pada kondisi lembap lesi dikelilingi sporulasi putih seperti bulu halus, sedangkan pada kondisi kering lesi tampak gelap dan kering. Spora terbawa udara hingga beberapa mil, sehingga penyakit dapat merusak seluruh lahan.",
+      "source_ids": ["SRC-08"],
+      "handling": null,
+      "flags": [
+        "Nama 'Busuk' pada L04 dipadankan dengan 'late blight' berdasarkan nama ilmiah; sumber berbahasa Inggris tidak memakai kata 'busuk' untuk nama penyakit.",
+        "SRC-08 tidak menyebut bau busuk (G2) maupun bercak hitam konsentris (G3) pada late blight. SRC-09 justru menyebut cincin konsentris sebagai ciri early blight dan lesi late blight berwarna cokelat muda dengan halo hijau muda. Bobot G2 dan G3 untuk P1 berasal dari L04 saja, tidak dari sumber deskripsi.",
+        "Ejaan L04 'Phytophtora' dikoreksi menjadi Phytophthora pada deskripsi mengikuti sumber."
+      ]
+    },
+    {
+      "id": "P2",
+      "proposed_name": "Bercak",
+      "name_in_L04": "Bercak (Alternaria solani Sor.)",
+      "category": "penyakit",
+      "description": "Bercak awal (early blight) pada tomat disebabkan terutama oleh jamur Alternaria linariae (= A. tomatophila; sebelumnya dikenal sebagai A. solani); spesies Alternaria lain juga dapat ditemukan dari lesi. Gejala dapat muncul pada daun, buah, dan batang pada tahap perkembangan apa pun. Lesi mulai pada daun bawah sebagai bercak kecil cokelat kehitaman yang dapat membesar sekitar 1/4 sampai 1/2 inci dengan cincin konsentris pada area gelap; area di sekitarnya dapat menguning dan seluruh daun akhirnya dapat menguning. Buah dapat terinfeksi lewat kaliks di sekitar pangkal tangkai, dengan lesi cekung, seperti kulit, cokelat tua sampai hitam, bercincin konsentris. Penyakit dipicu suhu hangat (di atas 80 derajat F) dan hujan sedang sampai lebat.",
+      "source_ids": ["SRC-09"],
+      "handling": null,
+      "flags": [
+        "SRC-09 menyebut penyebab utama Alternaria linariae dan nama lama A. solani; L04 memakai A. solani. Pemeriksa perlu memutuskan apakah kesetaraan ini cukup.",
+        "SRC-09 menyatakan early blight ditemukan terutama pada daun bawah (lebih tua). G5 L04 ('serangan terjadi pada daun atau buah yang masih muda', bobot 0.2) tidak didukung dan bertentangan dengan sumber ini. Bobot tidak diubah.",
+        "Padanan 'Bercak' dengan 'early blight' berasal dari nama ilmiah, bukan dari sumber berbahasa Indonesia."
+      ]
+    },
+    {
+      "id": "P4",
+      "proposed_name": "Layu Bakteri",
+      "name_in_L04": "Layu Bakteri (Pseudomonas / Rolstonia Solanacearum (E.F. Smith.) E.F. Sm)",
+      "category": "penyakit",
+      "description": "Layu bakteri pada tomat disebabkan oleh bakteri tular tanah Ralstonia solanacearum (dahulu Pseudomonas solanacearum). Penyakit ini menyerang tanaman Solanaceae dan banyak tanaman hias di wilayah tropis dan subtropis, berkembang pada suhu tinggi (di atas 85 derajat F) dan tanah lembap, serta sulit hilang bila sudah masuk. Bakteri masuk lewat luka mikroskopis dan menyumbat jaringan pembuluh batang sehingga air dan hara tidak terangkut, dan tanaman akhirnya mati. Gejala awal berupa layu pada daun termuda saat tanaman masih hijau dan tampak mendadak; tanaman dapat layu pada siang atau sore hari lalu tampak pulih semalam. Pada tahap lanjut pangkal tanaman dapat menunjukkan kanker cokelat dan busuk akar, jaringan pembuluh batang berwarna cokelat, dan batang segar yang dicelupkan ke air mengeluarkan aliran lendir putih.",
+      "source_ids": ["SRC-10"],
+      "handling": null,
+      "flags": [
+        "SRC-10 tidak menyebut akar adventif pada batang (G11, bobot 0.2). Bobot G11 untuk P4 berasal dari L04 saja; perlu sumber lain bila ingin didukung.",
+        "SRC-10 membahas 'southern bacterial wilt'; L04 menulis 'Pseudomonas / Rolstonia'. Kesetaraan nama ilmiah perlu diputuskan pemeriksa."
+      ]
+    },
+    {
+      "id": "P6",
+      "proposed_name": "Kapang Daun",
+      "name_in_L04": "Kapang Daun (Fulvia Fuva (Cke.) Cif)",
+      "category": "penyakit",
+      "description": "Kapang daun (leaf mold) pada tomat disebabkan oleh jamur Passalora fulva (sebelumnya Fulvia fulva). Penyakit ini terutama menyerang tomat rumah kaca dan paling serius di rumah plastik berkelembapan tinggi; patogen ditemukan di seluruh dunia dan kadang menjadi masalah pada tomat di lahan terbuka. Biasanya hanya daun yang terserang: bercak hijau pucat atau kekuningan tanpa tepi jelas muncul pada sisi atas daun dan menjadi kuning khas, sedangkan sisi bawah daun tampak kapang berwarna hijau zaitun. Lesi menyatu pada serangan berat, daun menggulung, layu, dan dapat rontok. Sumber menyebut penyakit tidak terjadi bila kelembapan relatif di bawah 85 persen.",
+      "source_ids": ["SRC-11"],
+      "handling": null,
+      "flags": [
+        "L04 menulis 'Fulvia Fuva'; sumber memakai Fulvia fulva sebagai nama lama dan Passalora fulva sebagai nama kini.",
+        "G16 L04 ('sisi bawah tampak bercak ungu kehijauan') berbeda dengan SRC-11 yang menyebut kapang hijau zaitun di sisi bawah daun. Label gejala tetap mengikuti Tabel II (D-14).",
+        "SRC-11 menekankan rumah kaca bertingkat kelembapan tinggi; relevansi untuk lahan terbuka di Indonesia tidak ditetapkan oleh sumber ini."
+      ]
+    },
+    {
+      "id": "P8",
+      "proposed_name": "Tomato Mozaik Virus (TMV)",
+      "name_in_L04": "Tomato Mozaik Virus (TMV)",
+      "category": "penyakit",
+      "description": "Tomato mosaic virus (ToMV) dan tobacco mosaic virus (TMV) adalah virus genus Tobamovirus berbentuk batang yang oleh sumber dibahas bersama karena mirip secara genetik; ToMV umumnya menginfeksi tomat dan TMV umumnya menginfeksi tembakau. Virus ini jarang mematikan seluruh tanaman, tetapi dapat menurunkan mutu dan hasil buah. Gejala paling khas adalah daun belang dengan bercak terang dan gelap (pola mosaik); pertumbuhan baru dan tanaman yang terinfeksi saat muda dapat kerdil dan klorotik, daun tomat dapat bergaris atau bercak kuning dan berubah bentuk, serta buah dapat matang tidak rata dengan bercak cokelat. Penularan terjadi lewat bibit, benih, alat, getah, dan paling sering tangan pekerja; tidak ada obat untuk tanaman yang terinfeksi.",
+      "source_ids": ["SRC-12"],
+      "handling": null,
+      "flags": [
+        "Nama L04 'Tomato Mozaik Virus (TMV)' memakai singkatan TMV, yang dalam sumber berarti Tobacco mosaic virus; Tomato mosaic virus disingkat ToMV. Sumber menyebut ToMV sebagai 'strain khusus TMV' yang menginfeksi tomat. Pemeriksa perlu memutuskan nama yang dipakai di aplikasi.",
+        "SRC-12 juga membahas ToBRFV. Deskripsi sengaja tidak mencakup ToBRFV karena tidak ada dalam L04.",
+        "G22 L04 ('daun muda berkerut dan keriting') tidak tepat sama dengan sumber, yang menyebut daun cacat bentuk dan pertumbuhan baru kerdil.",
+        "G23 (tanaman kerdil) juga menjadi gejala P9 Nematoda Akar; tumpang tindih ini disengaja sebagai pembanding."
+      ]
+    }
+  ],
+  "symptoms": [
+    {"id": "G1", "label": "Terdapat warna kecoklatan atau keunguan pada daun, tangkai, buah dan batang", "source_ids": ["SRC-01"], "locator": "Tabel II (hal. cetak diduga 454)", "note": "Tabel VI R1 memakai 'bercak kecoklatan'; label mengikuti Tabel II (D-14)."},
+    {"id": "G2", "label": "Tanaman mengeluarkan bau busuk", "source_ids": ["SRC-01"], "locator": "Tabel II (hal. cetak diduga 454)"},
+    {"id": "G3", "label": "Muncul bercak hitam konsektrik", "source_ids": ["SRC-01"], "locator": "Tabel II (hal. cetak diduga 454)", "note": "Ejaan 'konsektrik' persis dari Tabel II (kemungkinan salah ketik untuk 'konsentrik'). Tabel VI R1/R2 menulis 'konsektrik' juga. Pengguna perlu memutuskan: pertahankan atau perbaiki."},
+    {"id": "G4", "label": "Bercak kecil hingga bercak membesar muncul pada daun dan buah", "source_ids": ["SRC-01"], "locator": "Tabel II (hal. cetak diduga 454)"},
+    {"id": "G5", "label": "Serangan terjadi pada daun atau buah yang masih muda", "source_ids": ["SRC-01"], "locator": "Tabel II (hal. cetak diduga 454)"},
+    {"id": "G8", "label": "Beberapa daun layu secara mendadak", "source_ids": ["SRC-01"], "locator": "Tabel II (hal. cetak diduga 454)"},
+    {"id": "G9", "label": "Layu pada cuaca panas di siang hari dan segar kembali di pagi dan sore hari", "source_ids": ["SRC-01"], "locator": "Tabel II (hal. cetak diduga 454)"},
+    {"id": "G10", "label": "Tanaman perlahan layu hingga mengering", "source_ids": ["SRC-01"], "locator": "Tabel II (hal. cetak diduga 454)"},
+    {"id": "G11", "label": "Pada batang terbentuk akar adventif", "source_ids": ["SRC-01"], "locator": "Tabel II (hal. cetak diduga 454)"},
+    {"id": "G15", "label": "Sisi atas daun terdapat bercak kuning", "source_ids": ["SRC-01"], "locator": "Tabel II (hal. cetak diduga 454)"},
+    {"id": "G16", "label": "Sisi bawah tampak bercak ungu kehijauan", "source_ids": ["SRC-01"], "locator": "Tabel II (hal. cetak diduga 454)"},
+    {"id": "G17", "label": "Daun mengering", "source_ids": ["SRC-01"], "locator": "Tabel II (hal. cetak diduga 454)", "note": "G17 juga ada di P10 pada L04 tetapi bernilai negatif sehingga tidak dimodelkan."},
+    {"id": "G21", "label": "Daun membentuk mosaik berwarna hijau muda dan hijau tua dengan bercak menguning", "source_ids": ["SRC-01"], "locator": "Tabel II (hal. cetak diduga 454)"},
+    {"id": "G22", "label": "Daun muda berkerut dan keriting", "source_ids": ["SRC-01"], "locator": "Tabel II (hal. cetak diduga 454)"}
+  ],
+  "symptoms_reused_from_verified_v1": ["G23"],
+  "rules": [
+    {"pest_id": "P1", "symptom_id": "G1", "mb": 0.8, "md": 0.0, "cf_expert": 0.8, "source_id": "SRC-01", "source_locator": "Tabel IV (Data Diagnosa), kelompok baris P1, kode gejala G1; hal. cetak diduga 454; MB/MD dibaca dari kolom Nilai pada urutan baris yang sama", "validation_status": "candidate"},
+    {"pest_id": "P1", "symptom_id": "G2", "mb": 0.4, "md": 0.2, "cf_expert": 0.2, "source_id": "SRC-01", "source_locator": "Tabel IV (Data Diagnosa), kelompok baris P1, kode gejala G2; hal. cetak diduga 454; MB/MD dibaca dari kolom Nilai pada urutan baris yang sama", "validation_status": "candidate"},
+    {"pest_id": "P1", "symptom_id": "G3", "mb": 0.6, "md": 0.2, "cf_expert": 0.4, "source_id": "SRC-01", "source_locator": "Tabel IV (Data Diagnosa), kelompok baris P1, kode gejala G3; hal. cetak diduga 454; MB/MD dibaca dari kolom Nilai pada urutan baris yang sama", "validation_status": "candidate"},
+    {"pest_id": "P2", "symptom_id": "G3", "mb": 0.8, "md": 0.2, "cf_expert": 0.6, "source_id": "SRC-01", "source_locator": "Tabel IV (Data Diagnosa), kelompok baris P2, kode gejala G3; hal. cetak diduga 454; MB/MD dibaca dari kolom Nilai pada urutan baris yang sama", "validation_status": "candidate"},
+    {"pest_id": "P2", "symptom_id": "G4", "mb": 0.6, "md": 0.2, "cf_expert": 0.4, "source_id": "SRC-01", "source_locator": "Tabel IV (Data Diagnosa), kelompok baris P2, kode gejala G4; hal. cetak diduga 454; MB/MD dibaca dari kolom Nilai pada urutan baris yang sama", "validation_status": "candidate"},
+    {"pest_id": "P2", "symptom_id": "G5", "mb": 0.6, "md": 0.4, "cf_expert": 0.2, "source_id": "SRC-01", "source_locator": "Tabel IV (Data Diagnosa), kelompok baris P2, kode gejala G5; hal. cetak diduga 454; MB/MD dibaca dari kolom Nilai pada urutan baris yang sama", "validation_status": "candidate"},
+    {"pest_id": "P4", "symptom_id": "G8", "mb": 1.0, "md": 0.2, "cf_expert": 0.8, "source_id": "SRC-01", "source_locator": "Tabel IV (Data Diagnosa), kelompok baris P4, kode gejala G8; hal. cetak diduga 454; MB/MD dibaca dari kolom Nilai pada urutan baris yang sama", "validation_status": "candidate"},
+    {"pest_id": "P4", "symptom_id": "G9", "mb": 0.8, "md": 0.4, "cf_expert": 0.4, "source_id": "SRC-01", "source_locator": "Tabel IV (Data Diagnosa), kelompok baris P4, kode gejala G9; hal. cetak diduga 454; MB/MD dibaca dari kolom Nilai pada urutan baris yang sama", "validation_status": "candidate"},
+    {"pest_id": "P4", "symptom_id": "G10", "mb": 0.6, "md": 0.2, "cf_expert": 0.4, "source_id": "SRC-01", "source_locator": "Tabel IV (Data Diagnosa), kelompok baris P4, kode gejala G10; hal. cetak diduga 454; MB/MD dibaca dari kolom Nilai pada urutan baris yang sama", "validation_status": "candidate"},
+    {"pest_id": "P4", "symptom_id": "G11", "mb": 0.6, "md": 0.4, "cf_expert": 0.2, "source_id": "SRC-01", "source_locator": "Tabel IV (Data Diagnosa), kelompok baris P4, kode gejala G11; hal. cetak diduga 454; MB/MD dibaca dari kolom Nilai pada urutan baris yang sama", "validation_status": "candidate"},
+    {"pest_id": "P6", "symptom_id": "G15", "mb": 0.8, "md": 0.2, "cf_expert": 0.6, "source_id": "SRC-01", "source_locator": "Tabel IV (Data Diagnosa), kelompok baris P6, kode gejala G15; hal. cetak diduga 454; MB/MD dibaca dari kolom Nilai pada urutan baris yang sama", "validation_status": "candidate"},
+    {"pest_id": "P6", "symptom_id": "G16", "mb": 0.8, "md": 0.2, "cf_expert": 0.6, "source_id": "SRC-01", "source_locator": "Tabel IV (Data Diagnosa), kelompok baris P6, kode gejala G16; hal. cetak diduga 454; MB/MD dibaca dari kolom Nilai pada urutan baris yang sama", "validation_status": "candidate"},
+    {"pest_id": "P6", "symptom_id": "G17", "mb": 0.6, "md": 0.4, "cf_expert": 0.2, "source_id": "SRC-01", "source_locator": "Tabel IV (Data Diagnosa), kelompok baris P6, kode gejala G17; hal. cetak diduga 454; MB/MD dibaca dari kolom Nilai pada urutan baris yang sama", "validation_status": "candidate"},
+    {"pest_id": "P8", "symptom_id": "G21", "mb": 1.0, "md": 0.2, "cf_expert": 0.8, "source_id": "SRC-01", "source_locator": "Tabel IV (Data Diagnosa), kelompok baris P8, kode gejala G21; hal. cetak diduga 454; MB/MD dibaca dari kolom Nilai pada urutan baris yang sama", "validation_status": "candidate"},
+    {"pest_id": "P8", "symptom_id": "G22", "mb": 0.8, "md": 0.2, "cf_expert": 0.6, "source_id": "SRC-01", "source_locator": "Tabel IV (Data Diagnosa), kelompok baris P8, kode gejala G22; hal. cetak diduga 454; MB/MD dibaca dari kolom Nilai pada urutan baris yang sama", "validation_status": "candidate"},
+    {"pest_id": "P8", "symptom_id": "G23", "mb": 0.6, "md": 0.4, "cf_expert": 0.2, "source_id": "SRC-01", "source_locator": "Tabel IV (Data Diagnosa), kelompok baris P8, kode gejala G23; hal. cetak diduga 454; MB/MD dibaca dari kolom Nilai pada urutan baris yang sama", "validation_status": "candidate"}
+  ]
+}

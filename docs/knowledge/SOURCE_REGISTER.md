@@ -12,6 +12,16 @@
 
 Abstrak SRC-01 membahas hama **dan** penyakit serta melaporkan evaluasi dari studi tersebut. Angka evaluasi artikel tidak berlaku sebagai akurasi aplikasi proyek ini. Status halaman artikel tidak membuktikan isi tabel atau bobot dalam PDF.
 
+| ID | Sumber | Akses saat dokumentasi | Kegunaan/status |
+| --- | --- | --- | --- |
+| SRC-08 | [Late Blight, Cornell Vegetables](https://www.vegetables.cornell.edu/crops/tomatoes/late-blight/) (Martha Sudermann; Cornell University) | Dibaca 2026-12-03: Introduction, Causal Agent, Symptoms, How the pathogen spreads. | `reviewed` (D-27) untuk deskripsi P1. G2/G3 tidak didukung sumber ini. |
+| SRC-09 | [Early Blight of Tomato, NC State Extension](https://content.ces.ncsu.edu/early-blight-of-tomato) (I. Meadows dkk.; direvisi 2025-04-24) | Dibaca 2026-12-03: Pathogen, Host Parts Affected, Identification, Favorable Environmental Conditions. | `reviewed` (D-27) untuk deskripsi P2. Konflik dengan G5 dicatat (D-26). |
+| SRC-10 | [Bacterial Wilt of Tomato, NC State Extension](https://content.ces.ncsu.edu/bacterial-wilt-of-tomatoes) (I. Meadows dkk.; direvisi 2025-04-24) | Dibaca 2026-12-03: Pathogen, Distribution and Host Range, Symptoms. | `reviewed` (D-27) untuk deskripsi P4. G11 tidak didukung sumber ini. |
+| SRC-11 | [Tomato, Leaf Mold, UMass Extension Vegetable Program](https://www.umass.edu/agriculture-food-environment/vegetable/fact-sheets/tomato-leaf-mold) (diperbarui 2013-01-14) | Dibaca 2026-12-03: Identification, Life Cycle. | `reviewed` (D-27) untuk deskripsi P6; menekankan rumah kaca. |
+| SRC-12 | [Tobamoviruses that affect tomato (TMV, ToMV, ToBRFV), NC State Extension](https://content.ces.ncsu.edu/tobamoviruses-that-affect-tomato-tmv-tomv-tobrfv) (L. White dkk.; 2024-01-10) | Dibaca 2026-12-03: General Information, Pathogen, Host Plants, Symptoms and Signs, Disease Cycle. | `reviewed` (D-27) untuk deskripsi P8; ToBRFV tidak dimasukkan. |
+
+SRC-01 juga mendasari 16 relasi penyakit pada snapshot `l04-2026-12-03-v2`; lihat [catatan penambahan](L04_DISEASE_ADDITION_2026-12-03.md) untuk butir pemeriksaan yang masih terbuka.
+
 ## Pekerjaan sumber yang tertunda
 
 1. PDF resmi SRC-01 tersedia dan 11 relasi yang dimodelkan serta label Tabel II telah dicocokkan manusia pada 2026-11-08; bukti pada audit manusia. Enam relasi negatif dan dua relasi P11 tetap tercatat untuk penelusuran, bukan aturan aplikasi.

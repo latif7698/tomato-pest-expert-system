@@ -35,6 +35,8 @@ class Pest(StrictModel):
     description: str
     source_ids: list[str]
     handling: str | None = None
+    # Only snapshots of domain tomato_pests_and_diseases carry a category.
+    category: Literal["hama", "penyakit"] | None = None
 
 
 class Symptom(StrictModel):
@@ -68,7 +70,7 @@ class Rule(StrictModel):
 
 class KnowledgeBase(StrictModel):
     knowledge_version: str
-    domain: Literal["tomato_pests"]
+    domain: Literal["tomato_pests", "tomato_pests_and_diseases"]
     mode: Literal["demo", "verified"]
     pests: list[Pest]
     symptoms: list[Symptom]
@@ -98,6 +100,8 @@ class KnowledgeBase(StrictModel):
                 raise ValueError("pest references unknown source")
             if pest.handling is not None and self.mode != "verified":
                 raise ValueError("handling requires verified knowledge")
+            if (pest.category is not None) != (self.domain == "tomato_pests_and_diseases"):
+                raise ValueError("pest category is required exactly for the pests-and-diseases domain")
         for symptom in self.symptoms:
             if not symptom.label.strip():
                 raise ValueError("symptom label must not be blank")

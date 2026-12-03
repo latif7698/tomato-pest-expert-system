@@ -10,9 +10,12 @@ from sqlalchemy.exc import OperationalError
 
 from app.config import PROJECT_ROOT, AppConfig, read_config
 from app.db.models import consultations, metadata, snapshots
-from app.db.store import SnapshotError, import_snapshot, load_snapshot
+from app.db.store import SnapshotError, digest, import_snapshot, load_snapshot
 from app.main import create_app
 from app.services.knowledge_loader import load_knowledge
+
+# Canonical digest of l04-2026-11-08-v1 recorded before the category field existed (D-23).
+V1_DIGEST = "196f15bd42adc6608f38af66692880961ac72afc0c5e7939a33de919d5e5e75f"
 
 
 @pytest.fixture
@@ -62,6 +65,35 @@ def test_import_is_idempotent_and_preserves_cf_and_source_order(engine, verified
     assert load_snapshot(engine, verified.knowledge_version) == verified
     with engine.connect() as connection:
         assert connection.scalar(select(func.count()).select_from(snapshots)) == 1
+
+
+def test_v1_digest_is_unchanged_and_v1_v2_coexist_with_category_and_domain(engine, verified):
+    root = PROJECT_ROOT / "data"
+    v1 = load_knowledge(
+        root / "verified" / "archive" / "knowledge_verified_l04-2026-11-08-v1.json",
+        expected_mode="verified",
+        data_root=root,
+    )
+    assert digest(v1) == V1_DIGEST
+    assert import_snapshot(engine, v1) and import_snapshot(engine, verified)
+    assert load_snapshot(engine, v1.knowledge_version) == v1
+    loaded = load_snapshot(engine, verified.knowledge_version)
+    assert loaded == verified
+    assert {pest.id: pest.category for pest in loaded.pests}["P4"] == "penyakit"
+    with engine.connect() as connection:
+        domains = dict(connection.execute(select(snapshots.c.version, snapshots.c.domain)).all())
+    assert domains == {
+        "l04-2026-11-08-v1": "tomato_pests",
+        "l04-2026-12-03-v2": "tomato_pests_and_diseases",
+    }
+
+
+def test_snapshot_domain_defaults_to_the_pre_category_domain(engine):
+    with engine.begin() as connection:
+        connection.execute(
+            snapshots.insert().values(version="legacy", mode="verified", sha256="0" * 64)
+        )
+        assert connection.scalar(select(snapshots.c.domain)) == "tomato_pests"
 
 
 def test_import_rejects_reuse_of_version_and_demo(engine, verified, sample_knowledge):
@@ -161,5 +193,5 @@ def test_config_requires_explicit_database_mode(monkeypatch):
     with pytest.raises(ValueError, match="DATABASE_URL"):
         read_config()
     monkeypatch.setenv("DATABASE_URL", "postgresql+psycopg://example/db")
-    monkeypatch.setenv("KNOWLEDGE_VERSION", "l04-2026-11-08-v1")
+    monkeypatch.setenv("KNOWLEDGE_VERSION", "l04-2026-12-03-v2")
     assert read_config().backend == "postgres"

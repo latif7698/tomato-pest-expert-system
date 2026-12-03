@@ -1,10 +1,10 @@
 # Spesifikasi pengetahuan
 
-Satu file JSON adalah satu snapshot pengetahuan aktif. Field wajib: `knowledge_version` (string versi yang tidak kosong), `domain` (nilai `tomato_pests`), `mode` (`demo` atau `verified`), `pests` (array), `symptoms` (array), `rules` (array), dan `sources` (array). ID stabil dalam snapshot. Dataset `demo` dan `verified` disimpan di folder berbeda; konfigurasi memilih salah satunya secara eksplisit.
+Satu file JSON adalah satu snapshot pengetahuan aktif. Field wajib: `knowledge_version` (string versi yang tidak kosong), `domain` (nilai `tomato_pests` untuk demo dan snapshot v1, atau `tomato_pests_and_diseases` untuk snapshot dengan penyakit pembanding), `mode` (`demo` atau `verified`), `pests` (array), `symptoms` (array), `rules` (array), dan `sources` (array). ID stabil dalam snapshot. Dataset `demo` dan `verified` disimpan di folder berbeda; konfigurasi memilih salah satunya secara eksplisit.
 
 | Entitas | Field wajib | Catatan |
 | --- | --- | --- |
-| `pests[]` | `id`, `name`, `description`, `source_ids` | `handling` opsional dan hanya boleh dari sumber yang diverifikasi. |
+| `pests[]` | `id`, `name`, `description`, `source_ids` | `handling` opsional dan hanya boleh dari sumber yang diverifikasi. `category` (`hama` atau `penyakit`) wajib bila `domain` = `tomato_pests_and_diseases` dan dilarang bila `domain` = `tomato_pests`. |
 | `symptoms[]` | `id`, `label`, `source_ids` | Label observasi, bukan kesimpulan. |
 | `rules[]` | `pest_id`, `symptom_id`, `cf_expert`, `source_id`, `source_locator`, `validation_status` | Satu pasangan hama–gejala sekali dalam MVP. |
 | `sources[]` | `id`, `title`, `url`, `access_status` | Locator aturan menunjuk halaman/tabel/bagian yang bisa diperiksa; DOI opsional. |

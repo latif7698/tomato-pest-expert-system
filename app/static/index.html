@@ -3,7 +3,7 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Identifikasi Dugaan Hama Tomat</title>
+    <title>Identifikasi Dugaan Hama dan Penyakit Pembanding Tomat</title>
     <link rel="stylesheet" href="/static/css/styles.css" />
     <script type="module" src="/static/js/consultation.js"></script>
   </head>
@@ -12,7 +12,7 @@
       <div class="wrap header-inner">
         <div>
           <p class="eyebrow">Sistem pakar · tanaman tomat</p>
-          <h1>Identifikasi dugaan hama dari gejala</h1>
+          <h1>Identifikasi dugaan hama dan penyakit pembanding dari gejala</h1>
           <p class="intro">Pilih gejala yang Anda amati dan keyakinan pengamatannya. Sistem menampilkan dukungan Certainty Factor (CF) beserta langkah hitungnya.</p>
         </div>
         <div id="mode-badge" class="mode-badge" aria-live="polite">Memuat mode pengetahuan…</div>
@@ -22,7 +22,7 @@
     <main class="wrap">
       <section class="notice" aria-label="Batas hasil">
         <strong>Hasil adalah dugaan, bukan identifikasi pasti.</strong>
-        <p>Nilai CF bukan probabilitas terkalibrasi atau akurasi. Sistem ini hanya menampilkan kelas hama tomat; penyakit non-hama dan kekurangan nutrisi tidak termasuk. Gejala yang tidak dipilih tidak dihitung sebagai bukti negatif.</p>
+        <p>Nilai CF bukan probabilitas terkalibrasi atau akurasi. Sistem hanya membandingkan kelas yang ada di basis pengetahuannya, bukan seluruh hama dan penyakit tomat; kekurangan nutrisi dan penyakit atau hama lain berada di luar cakupan. Gejala yang tidak dipilih tidak dihitung sebagai bukti negatif.</p>
         <p id="mode-explanation" aria-live="polite">Memuat keterangan sumber pengetahuan…</p>
       </section>
 

@@ -1,8 +1,8 @@
 # Sistem Pakar Identifikasi Hama pada Tanaman Tomat Menggunakan Certainty Factor Berbasis Web
 
-Proyek tugas kuliah untuk mengidentifikasi **dugaan hama** tanaman tomat dari gejala yang dimasukkan manual. MVP yang direncanakan memakai Certainty Factor (CF) dukungan positif, menampilkan peringkat dugaan dan jejak hitung. Nilai CF bukan identifikasi pasti, probabilitas terkalibrasi, atau ukuran akurasi.
+Proyek tugas kuliah untuk mengidentifikasi **dugaan hama dan penyakit pembanding** tanaman tomat dari gejala yang dimasukkan manual. MVP yang direncanakan memakai Certainty Factor (CF) dukungan positif, menampilkan peringkat dugaan dan jejak hitung. Nilai CF bukan identifikasi pasti, probabilitas terkalibrasi, atau ukuran akurasi.
 
-**Status:** aplikasi menyediakan mode demo sintetis dan mode verified dengan lima hama, 10 gejala, dan 11 relasi positif dari L04. `verified` berarti sumber diperiksa manusia pada 2026-11-08 menurut D-17, bukan validasi pakar. Ini adaptasi CF positif: aturan AND diuraikan per gejala dan enam relasi negatif tidak dihitung. Skala keyakinan pengguna belum divalidasi; belum ada bukti akurasi khusus hama atau kelayakan lapangan.
+**Status:** aplikasi menyediakan mode demo sintetis dan mode verified dengan 10 kelas (5 hama dan 5 penyakit pembanding), 24 gejala, dan 27 relasi positif dari L04 (`l04-2026-12-03-v2`; v1 dengan lima hama tetap diarsipkan). Sistem hanya membandingkan 10 kelas itu, bukan seluruh penyakit tomat. `verified` berarti sumber diperiksa manusia (hama 2026-11-08, penyakit pembanding disetujui 2026-12-03) menurut D-17, bukan validasi pakar. Ini adaptasi CF positif: aturan AND diuraikan per gejala dan relasi negatif tidak dihitung. Skala keyakinan pengguna belum divalidasi; belum ada bukti akurasi khusus hama/penyakit atau kelayakan lapangan.
 
 ## Peta dokumen
 
@@ -31,4 +31,4 @@ Untuk pemeriksaan browser di lingkungan yang mengizinkan localhost, instal depen
 
 ## PostgreSQL dan deploy
 
-Default tetap JSON. Backend database hanya menerima mode verified dan versi eksplisit: `KNOWLEDGE_MODE=verified`, `KNOWLEDGE_BACKEND=postgres`, `KNOWLEDGE_VERSION=l04-2026-11-08-v1`, `DATABASE_URL` (URL aplikasi). Sebelum menyalakannya, jalankan migrasi `alembic upgrade head` dan impor `python -m app.db.seed` dengan `DATABASE_DIRECT_URL` pada database yang sama. Tidak ada fallback ke JSON bila data atau DB tidak tersedia. Instruksi Neon/Render dan batas privasi ada pada [panduan deploy](docs/architecture/POSTGRES_DEPLOYMENT.md).
+Default tetap JSON. Backend database hanya menerima mode verified dan versi eksplisit: `KNOWLEDGE_MODE=verified`, `KNOWLEDGE_BACKEND=postgres`, `KNOWLEDGE_VERSION=l04-2026-12-03-v2`, `DATABASE_URL` (URL aplikasi). Sebelum menyalakannya, jalankan migrasi `alembic upgrade head` dan impor `python -m app.db.seed` dengan `DATABASE_DIRECT_URL` pada database yang sama. Tidak ada fallback ke JSON bila data atau DB tidak tersedia. Instruksi Neon/Render dan batas privasi ada pada [panduan deploy](docs/architecture/POSTGRES_DEPLOYMENT.md).

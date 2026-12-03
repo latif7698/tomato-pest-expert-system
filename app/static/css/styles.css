@@ -43,6 +43,7 @@ button:disabled { opacity: .55; cursor: not-allowed; }
 .candidate-head { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .8rem; align-items: baseline; }
 .cf-value { font-weight: 800; color: #176a46; white-space: nowrap; }
 .tie { display: inline-block; margin-left: .5rem; font-size: .82rem; font-weight: 700; color: #825500; }
+.category { display: inline-block; margin-left: .5rem; font-size: .82rem; font-weight: 700; color: #1f4f7a; }
 .candidate p { margin-top: .4rem; }
 .source-list { margin: .5rem 0 0; padding-left: 1.3rem; }
 .trace-block { margin-top: 1.5rem; }

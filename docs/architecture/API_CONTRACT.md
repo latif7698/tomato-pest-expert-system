@@ -30,12 +30,15 @@ Semua contoh berikut **sintetis**. JSON menggunakan `snake_case`; `mode` adalah 
     "name": "Hama sintetis A",
     "description": "Hanya fixture pengujian, bukan hama nyata",
     "handling": null,
+    "category": null,
     "sources": [{"id": "S_SYN", "title": "Fixture sintetis, bukan referensi domain", "url": null}]
   }
 }
 ```
 
 ID hama tidak ditemukan: `404 Not Found` dengan error terkontrol.
+
+Pada snapshot dengan `domain` `tomato_pests_and_diseases` (D-28), objek `pest` memuat `category` bernilai `hama` atau `penyakit`; pada demo dan snapshot v1 nilainya `null`. Penambahan field ini tidak mengubah `POST /consultations`.
 
 ## `POST /consultations`
 

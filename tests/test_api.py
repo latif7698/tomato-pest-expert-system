@@ -212,4 +212,4 @@ def test_verified_environment_never_selects_demo(monkeypatch):
     assert selected.knowledge_path.name == "knowledge_verified.json"
     app = create_app(selected)
     assert app.state.knowledge.mode == "verified"
-    assert app.state.knowledge.knowledge_version == "l04-2026-11-08-v1"
+    assert app.state.knowledge.knowledge_version == "l04-2026-12-03-v2"
