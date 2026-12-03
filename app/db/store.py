@@ -17,6 +17,10 @@ class SnapshotError(ValueError):
 
 def digest(knowledge: KnowledgeBase) -> str:
     payload = knowledge.model_dump(mode="json")
+    # An absent category must hash like the pre-category format so v1 digests stay valid (D-23).
+    for pest in payload["pests"]:
+        if pest.get("category") is None:
+            pest.pop("category", None)
     return hashlib.sha256(
         json.dumps(payload, sort_keys=True, ensure_ascii=False, separators=(",", ":")).encode()
     ).hexdigest()
@@ -37,7 +41,9 @@ def import_snapshot(engine: Engine, knowledge: KnowledgeBase) -> bool:
                 raise SnapshotError("knowledge version already exists with different contents")
             return False
         connection.execute(
-            insert(models.snapshots).values(version=version, mode="verified", sha256=checksum)
+            insert(models.snapshots).values(
+                version=version, mode="verified", sha256=checksum, domain=knowledge.domain
+            )
         )
         for table, items in (
             (models.sources, knowledge.sources),
@@ -68,7 +74,7 @@ def load_snapshot(engine: Engine, version: str) -> KnowledgeBase:
         )
         if row is None or row["mode"] != "verified":
             raise SnapshotError("verified knowledge version unavailable")
-        payload = {"knowledge_version": version, "domain": "tomato_pests", "mode": "verified"}
+        payload = {"knowledge_version": version, "domain": row["domain"], "mode": "verified"}
         for name, table in (
             ("sources", models.sources),
             ("pests", models.pests),

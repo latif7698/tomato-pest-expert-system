@@ -16,7 +16,7 @@ Format catatan entri: `ID entri | jenis | sumber | locator | kutipan/parafrasa s
 
 ## Catatan status per butir (2026-11-08)
 
-Dasar: [audit manusia asli](L04_HUMAN_AUDIT_ORIGINAL_2026-11-08.md), [penyelesaian audit](L04_HUMAN_AUDIT_RESOLUTION_2026-11-08.md), [selisih metode](L04_METHOD_GAP.md), dan [DECISION_LOG](../decisions/DECISION_LOG.md) D-11 sampai D-22. Cakupan checked adalah lima hama, 10 gejala, dan 11 relasi positif pada `data/verified/knowledge_verified.json`.
+Dasar: [audit manusia asli](L04_HUMAN_AUDIT_ORIGINAL_2026-11-08.md), [penyelesaian audit](L04_HUMAN_AUDIT_RESOLUTION_2026-11-08.md), [selisih metode](L04_METHOD_GAP.md), dan [DECISION_LOG](../decisions/DECISION_LOG.md) D-11 sampai D-22. Cakupan checked pada catatan 2026-11-08 ini adalah lima hama, 10 gejala, dan 11 relasi positif (snapshot v1, kini di `data/verified/archive/`). Penambahan lima penyakit pembanding pada snapshot v2 (2026-12-03) dicatat terpisah di [L04_DISEASE_ADDITION_2026-12-03.md](L04_DISEASE_ADDITION_2026-12-03.md); butir 3 dan 4 di atas untuk baris P1–P8 baru dicocokkan mekanis dengan teks konversi, belum oleh manusia ke PDF.
 
 1. URL PDF resmi SRC-01 dan snapshot kandidat sebelum koreksi dicatat di penyelesaian audit.
 2. Lima hama ditinjau dengan SRC-02, SRC-03, SRC-05, SRC-06, SRC-07; P11/SRC-04 tetap ditahan. Flag kesetaraan nama dan keraguan inang P12 tetap berlaku.

@@ -1,6 +1,7 @@
 """The human-reviewed L04 snapshot through loader, API, and CF flow."""
 
 import asyncio
+import hashlib
 import json
 from decimal import Decimal
 from pathlib import Path
@@ -15,8 +16,10 @@ from app.services.knowledge_loader import KnowledgeLoadError, load_knowledge
 ROOT = Path(__file__).resolve().parents[1]
 DATA_ROOT = ROOT / "data"
 VERIFIED_PATH = DATA_ROOT / "verified" / "knowledge_verified.json"
+V1_PATH = DATA_ROOT / "verified" / "archive" / "knowledge_verified_l04-2026-11-08-v1.json"
 REVIEW_PATH = DATA_ROOT / "review" / "l04_extraction.json"
 CANDIDATE_PATH = DATA_ROOT / "review" / "l04_candidate_knowledge.json"
+V1_FILE_SHA256 = "45d775c29a7fa02c594cf988d1c6cca7a2169e1ee98dc3bb45538e43c9f8d1a5"
 
 
 def call(app, method: str, path: str, **kwargs) -> httpx.Response:
@@ -29,13 +32,17 @@ def call(app, method: str, path: str, **kwargs) -> httpx.Response:
     return asyncio.run(perform())
 
 
-def verified_app():
-    config = AppConfig(mode="verified", data_root=DATA_ROOT, knowledge_path=VERIFIED_PATH)
+def verified_app(path: Path = VERIFIED_PATH):
+    config = AppConfig(mode="verified", data_root=DATA_ROOT, knowledge_path=path)
     return create_app(config)
 
 
-def test_verified_snapshot_matches_reviewed_relations():
-    knowledge = load_knowledge(VERIFIED_PATH, expected_mode="verified", data_root=DATA_ROOT)
+def test_v1_archive_is_byte_identical_to_audited_file():
+    assert hashlib.sha256(V1_PATH.read_bytes()).hexdigest() == V1_FILE_SHA256
+
+
+def test_v1_snapshot_matches_reviewed_relations():
+    knowledge = load_knowledge(V1_PATH, expected_mode="verified", data_root=DATA_ROOT)
     extraction = json.loads(REVIEW_PATH.read_text(encoding="utf-8"))
     candidate = json.loads(CANDIDATE_PATH.read_text(encoding="utf-8"))
     modeled = {
@@ -84,11 +91,11 @@ def test_verified_snapshot_matches_reviewed_relations():
     }
 
     with pytest.raises(KnowledgeLoadError):
-        load_knowledge(VERIFIED_PATH, expected_mode="demo", data_root=DATA_ROOT)
+        load_knowledge(V1_PATH, expected_mode="demo", data_root=DATA_ROOT)
 
 
-def test_verified_http_flow_has_sources_ranking_and_trace():
-    app = verified_app()
+def test_v1_http_flow_has_sources_ranking_and_trace():
+    app = verified_app(V1_PATH)
     symptoms = call(app, "GET", "/symptoms")
     assert symptoms.status_code == 200
     assert symptoms.json()["mode"] == "verified"
@@ -130,7 +137,7 @@ def test_verified_http_flow_has_sources_ranking_and_trace():
 
 
 def test_shared_symptom_ties_and_empty_input_has_no_support():
-    app = verified_app()
+    app = verified_app(V1_PATH)
     tied = call(app, "POST", "/consultations", json={
         "observations": [{"symptom_id": "G31", "cf_user": 1.0}]
     }).json()

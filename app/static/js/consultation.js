@@ -56,8 +56,8 @@ async function initialize() {
       modeExplanation.textContent = "Data demo sepenuhnya sintetis dan hanya untuk mencoba alur aplikasi.";
     } else {
       modeBadge.textContent = "SUMBER DIPERIKSA";
-      modeExplanation.textContent = "Data ini adaptasi CF positif dari L04: aturan AND diuraikan per gejala dan enam relasi negatif tidak dihitung. Skala keyakinan pengamatan belum divalidasi. Sumber diperiksa manusia, bukan divalidasi pakar; belum ada bukti akurasi khusus hama.";
-      footerNote.textContent = "Prototipe tugas kuliah. Sumber diperiksa; hasil bukan diagnosis pasti dan belum diuji terhadap kasus hama berlabel pakar.";
+      modeExplanation.textContent = "Basis pengetahuan ini membandingkan 10 kelas dari L04: 5 hama dan 5 penyakit pembanding (bukan seluruh penyakit tomat; kekurangan nutrisi, kepik tomat sebagai predator, dan penyakit lain di luar cakupan). Data adalah adaptasi CF positif dari L04: aturan AND diuraikan per gejala dan relasi negatif tidak dihitung. Skala keyakinan pengamatan belum divalidasi. Sumber diperiksa manusia, bukan divalidasi pakar; belum ada bukti akurasi khusus hama maupun penyakit.";
+      footerNote.textContent = "Prototipe tugas kuliah. Sumber diperiksa; hasil bukan diagnosis pasti dan belum diuji terhadap kasus hama atau penyakit berlabel pakar.";
     }
     version.textContent = `Versi pengetahuan: ${data.knowledge_version}`;
     renderSymptoms(data.symptoms);

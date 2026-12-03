@@ -73,6 +73,7 @@ class PestItem(StrictModel):
     name: str
     description: str
     handling: str | None
+    category: Literal["hama", "penyakit"] | None = None
     sources: list[SourceItem]
 
 

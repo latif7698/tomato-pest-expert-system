@@ -45,6 +45,7 @@ def get_pest(knowledge: KnowledgeBase, pest_id: str) -> PestResponse | None:
             name=pest.name,
             description=pest.description,
             handling=pest.handling if knowledge.mode == "verified" else None,
+            category=pest.category,
             sources=sources,
         ),
     )

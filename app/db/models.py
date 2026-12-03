@@ -26,6 +26,7 @@ snapshots = Table(
     Column("version", String(100), primary_key=True),
     Column("mode", String(16), nullable=False),
     Column("sha256", String(64), nullable=False),
+    Column("domain", String(40), nullable=False, server_default="tomato_pests"),
     Column("created_at", DateTime(timezone=True), nullable=False, server_default=func.now()),
     CheckConstraint("mode = 'verified'", name="snapshot_verified_only"),
 )
@@ -50,7 +51,9 @@ pests = Table(
     Column("name", Text, nullable=False),
     Column("description", Text, nullable=False),
     Column("handling", Text),
+    Column("category", String(16)),
     Column("source_ids", document, nullable=False),
+    CheckConstraint("category IN ('hama', 'penyakit')", name="pest_category_values"),
 )
 
 symptoms = Table(
