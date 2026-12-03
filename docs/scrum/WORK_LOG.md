@@ -30,6 +30,11 @@ Catatan harian dapat ditambah sebagai baris. Pada review, tulis butir yang didem
 - PR #3 CI ulang, run `42488141428`: job Python **success** (`ruff check app tests migrations`: All checks passed; `alembic upgrade head`: upgrade ke `0001_reviewed_knowledge`; `python -m app.db.seed`: `Snapshot l04-2026-11-08-v1: imported`; `python -m pytest tests -q`: **82 passed** termasuk tes PostgreSQL). Job browser **success**: `Verified browser flow passed: mode, limits, consultation, sources, trace, no_support, widths`. PostgreSQL yang diuji adalah service terisolasi CI, bukan Neon. B-14 Done, B-15 menunggu konfigurasi Neon/Render dan verifikasi pada URL deploy.
 - Neon/Render tidak dibuat dan belum dideploy; PostgreSQL nyata, migrasi Alembic, impor di CI, serta browser workflow menunggu eksekusi GitHub Actions. B-14 tetap Review, B-15 In Progress. B-16 menunggu kebijakan retensi dan job pembersihan sebelum layanan umum. Kasus berlabel pakar B-12 tetap terpisah.
 
+## 2026-11-09 — Persiapan deploy Render tanpa riwayat konsultasi
+
+- D-29 (sebelumnya D-25 pada branch ini): penyimpanan konsultasi PostgreSQL dibuat opt-in (`PERSIST_CONSULTATIONS=true`); `render.yaml` menetapkan `false` sampai B-16 memiliki retensi dan penghapusan rutin. Snapshot tetap dibaca dari PostgreSQL dan health check tetap menguji koneksi.
+- Tes baru memeriksa mode default tidak menulis, mode opt-in tetap menulis dan melaporkan kegagalan, serta konfigurasi salah ditolak. `python -m compileall -q app tests` dan `git diff --check`: exit 0. `python -m pytest` tidak dapat dijalankan di lingkungan ini (`No module named pytest`); Ruff juga belum terpasang (`command not found`). Bukti pengujian penuh menunggu CI PR; B-15 tetap In Progress dan B-16 tetap Ready.
+
 # 2026-12-03 — B-17, lima penyakit pembanding L04 (snapshot `l04-2026-12-03-v2`)
 
 - Permintaan pengguna: tambah tepat lima penyakit (P1, P2, P4, P6, P8) dari L04 menjadi 10 kelas. Draf deskripsi dan kandidat sumber (SRC-08 sampai SRC-12) ditulis di `data/review/l04_disease_candidates_2026-12-03.json` dan ditunjukkan dulu ke pengguna. Pengguna menyetujui dan memutuskan tujuh temuan (D-26). `knowledge_verified.json` baru diubah sesudah persetujuan itu. Halaman sumber dibuka langsung pada 2026-12-03; halaman UMN (leaf mold) mengembalikan 403 dan tidak dipakai.
